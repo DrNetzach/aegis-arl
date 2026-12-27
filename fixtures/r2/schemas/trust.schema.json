@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARL 0.6-r2 trust",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "arl.trust/2"
+    },
+    "root": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "epoch": {
+      "type": "string",
+      "pattern": "^([1-9][0-9]{0,19})$"
+    },
+    "updated_ms": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "expires_ms": {
+      "type": "string",
+      "pattern": "^([1-9][0-9]{0,19})$"
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kid": {
+            "type": "string",
+            "pattern": "^(sha256:[0-9a-f]{64})$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "use": {
+            "enum": [
+              "sign",
+              "kem"
+            ]
+          },
+          "public": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{3904}|[0-9a-f]{2368})$"
+          },
+          "from_ms": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          },
+          "until_ms": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]{0,19})$"
+          }
+        },
+        "required": [
+          "kid",
+          "subject",
+          "use",
+          "public",
+          "from_ms",
+          "until_ms"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "revoked": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(sha256:[0-9a-f]{64})$"
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "withdrawn": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "publisher": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "release": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]{0,19})$"
+          }
+        },
+        "required": [
+          "publisher",
+          "release",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "floors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "publisher": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "release": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "minimum": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]{0,19})$"
+          }
+        },
+        "required": [
+          "publisher",
+          "release",
+          "minimum"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    }
+  },
+  "required": [
+    "schema",
+    "root",
+    "epoch",
+    "updated_ms",
+    "expires_ms",
+    "keys",
+    "revoked",
+    "withdrawn",
+    "floors"
+  ],
+  "additionalProperties": false
+}

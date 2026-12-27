@@ -1,0 +1,107 @@
+{
+  "archivedPayloadFiles": 150,
+  "excludedFromSources": [
+    "Python runtime",
+    "G3 optional native or Java experimental dependencies",
+    "V0.5 historical Rust backend"
+  ],
+  "linuxABI": "rpds cp312-cp312-manylinux_2_17_x86_64, ELF requires GLIBC symbols <=2.14 and libc/libpthread/libgcc_s/loader; same target ABI indicated by wheel; actual target container import/loader verification still required.",
+  "lockedDistributions": [
+    {
+      "license": "MIT",
+      "licenseFiles": [
+        {
+          "name": "site-packages/attrs-26.1.0.dist-info/licenses/LICENSE",
+          "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        }
+      ],
+      "metadataSha256": "4cd40e690f23bf37cbcad34efd6758e062df1df07c86833f7e3ce95bf1fa38cc",
+      "name": "attrs",
+      "version": "26.1.0",
+      "wheelTag": [
+        "Tag: py3-none-any"
+      ]
+    },
+    {
+      "license": "MIT",
+      "licenseFiles": [
+        {
+          "name": "site-packages/jsonschema-4.26.0.dist-info/licenses/COPYING",
+          "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+        }
+      ],
+      "metadataSha256": "05b189866ca98a96da3934bf6b83687ced3ff85325273b77e16b705f6d8b26d2",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "wheelTag": [
+        "Tag: py3-none-any"
+      ]
+    },
+    {
+      "license": "MIT",
+      "licenseFiles": [
+        {
+          "name": "site-packages/jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING",
+          "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        }
+      ],
+      "metadataSha256": "35abd41757f32b4ea24756920ded47b70173d77cbc052a5a6d3ab583b2e8d89d",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "wheelTag": [
+        "Tag: py3-none-any"
+      ]
+    },
+    {
+      "license": "MIT",
+      "licenseFiles": [
+        {
+          "name": "site-packages/referencing-0.37.0.dist-info/licenses/COPYING",
+          "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        }
+      ],
+      "metadataSha256": "c93b00e6ab1524fd60848376604c189a114374776475c25a31d57be47b29de6a",
+      "name": "referencing",
+      "version": "0.37.0",
+      "wheelTag": [
+        "Tag: py3-none-any"
+      ]
+    },
+    {
+      "license": "MIT",
+      "licenseFiles": [
+        {
+          "name": "site-packages/rpds_py-2026.6.3.dist-info/licenses/LICENSE",
+          "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+        }
+      ],
+      "metadataSha256": "f8be7b17da3980b2c48596941411a43c70ac41b1e2d530aa531f2c15eab2eb1c",
+      "name": "rpds-py",
+      "version": "2026.6.3",
+      "wheelTag": [
+        "Tag: cp312-cp312-manylinux_2_17_x86_64",
+        "Tag: cp312-cp312-manylinux2014_x86_64"
+      ]
+    },
+    {
+      "license": "PSF-2.0",
+      "licenseFiles": [
+        {
+          "name": "site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "metadataSha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "wheelTag": [
+        "Tag: py3-none-any"
+      ]
+    }
+  ],
+  "provenance": "Observed previously installed distributions; copied files match the local snapshot manifest. Not signed upstream wheels or an online registry/acquisition audit.",
+  "python": "CPython 3.12",
+  "scope": "G1/G2 ordinary offline synthetic workflows. Python distributions are not bundled in this source ZIP.",
+  "sourceBundleSHA256": "b0a01904b549ae09839fe7f18ff65349d21fdfdeb3941459cc8f1902d1c8f61e",
+  "windowsOfflineBundle": "not included"
+}

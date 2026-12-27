@@ -1,0 +1,161 @@
+[
+  {
+    "id": "M3-deny",
+    "part": "policy.test",
+    "changes": {
+      "/grants": []
+    },
+    "expect": "P_DENIED"
+  },
+  {
+    "id": "M3-scope",
+    "part": "policy.test",
+    "changes": {
+      "/grants/0/4": "fixture.other"
+    },
+    "expect": "P_DENIED"
+  },
+  {
+    "id": "M1-lock",
+    "part": "project",
+    "changes": {
+      "/modules/0/digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expect": "M_LOCK"
+  },
+  {
+    "id": "M1-loop",
+    "part": "project",
+    "changes": {
+      "/modules/0/imports": [
+        {
+          "path": "lab.main",
+          "alias": "main"
+        }
+      ]
+    },
+    "expect": "M_CYCLE"
+  },
+  {
+    "id": "M4-time",
+    "part": "snapshot",
+    "changes": {
+      "/as_of_ms": "999"
+    },
+    "expect": "N_TIME"
+  },
+  {
+    "id": "M4-row",
+    "part": "snapshot",
+    "changes": {
+      "/rows/0/total": 2
+    },
+    "expect": "N_VALUE"
+  },
+  {
+    "id": "M4-project",
+    "part": "snapshot",
+    "changes": {
+      "/project": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expect": "M_LOCK"
+  },
+  {
+    "id": "M4-extra",
+    "part": "snapshot",
+    "changes": {
+      "/extra": 0
+    },
+    "expect": "N_SCHEMA"
+  },
+  {
+    "id": "R2-forge",
+    "part": "report.expected",
+    "changes": {
+      "/overall": "abnormal"
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "R2-skip",
+    "part": "report.expected",
+    "changes": {
+      "/rules/0/status": "skipped"
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "R2-incomplete",
+    "part": "report.expected",
+    "changes": {
+      "/status": "incomplete"
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "R2-read",
+    "part": "report.expected",
+    "changes": {
+      "/rules/0/reads": [
+        "other"
+      ]
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "R2-test",
+    "part": "report.expected",
+    "changes": {
+      "/mode": "current"
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "R2-private",
+    "part": "report.expected",
+    "changes": {
+      "/evidence/0/rows/0/value": true
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "R3-tamper",
+    "part": "replay",
+    "changes": {
+      "/snapshot": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "P1-missing",
+    "part": "manifest.unsigned",
+    "changes": {
+      "/protection": "cms1"
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "P1-wrong",
+    "part": "manifest.unsigned",
+    "changes": {
+      "/artifact/size": 1
+    },
+    "expect": "P_DIGEST"
+  },
+  {
+    "id": "P4-expired",
+    "part": "trust.empty",
+    "changes": {
+      "/expires_ms": "950"
+    },
+    "expect": "P_TRUST"
+  },
+  {
+    "id": "P4-down",
+    "part": "trust.empty",
+    "changes": {
+      "/epoch": "1"
+    },
+    "expect": "P_TRUST"
+  }
+]

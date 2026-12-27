@@ -1,0 +1,1 @@
+{"as_of_ms":"1010","end_ms":"1000","project":"sha256:f697ef55232343b43c8bd3e073ca20a4f4f5de4567c96223f885ad18cd804201","rows":[{"key":"flag","observed_at_ms":"1000","ref":"E0001","seen":1,"source":"fixture.alpha","state":"observed","total":1,"value":true}],"schema":"arl.snapshot/1","start_ms":"999"}

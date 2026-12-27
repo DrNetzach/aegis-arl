@@ -1,0 +1,7 @@
+arl 0.6;
+rule check {
+    when yes: env.flag result normal reason "set";
+    otherwise result abnormal reason "clear";
+    uncertain result unknown reason "unavailable";
+    evidence [env.flag];
+}

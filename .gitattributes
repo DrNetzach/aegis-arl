@@ -1,0 +1,2 @@
+# Hash-locked fixtures, source bytes and inventories must survive Windows checkout unchanged.
+* -text

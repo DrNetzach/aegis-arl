@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARL 0.6-r2 replay",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "arl.replay/2"
+    },
+    "report": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "artifact": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "transport": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(sha256:[0-9a-f]{64})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "trust": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(sha256:[0-9a-f]{64})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "work": {
+          "type": "string",
+          "pattern": "^([1-9][0-9]{0,19})$"
+        },
+        "memory": {
+          "type": "string",
+          "pattern": "^([1-9][0-9]{0,19})$"
+        },
+        "wall_ms": {
+          "type": "string",
+          "pattern": "^([1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "work",
+        "memory",
+        "wall_ms"
+      ],
+      "additionalProperties": false
+    },
+    "as_of_ms": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "language": {
+      "const": "0.6"
+    },
+    "semantics": {
+      "const": "arl/0.6-r2"
+    },
+    "isa": {
+      "const": 1
+    },
+    "cost": {
+      "const": 1
+    },
+    "library": {
+      "const": "arl.lib/1"
+    }
+  },
+  "required": [
+    "schema",
+    "report",
+    "project",
+    "artifact",
+    "transport",
+    "snapshot",
+    "trust",
+    "policy",
+    "limits",
+    "as_of_ms",
+    "language",
+    "semantics",
+    "isa",
+    "cost",
+    "library"
+  ],
+  "additionalProperties": false
+}

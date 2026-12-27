@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARL 0.6-r3 project",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "arl.project/2"
+    },
+    "language": {
+      "const": "0.6"
+    },
+    "semantics": {
+      "const": "arl/0.6-r3"
+    },
+    "isa": {
+      "const": 1
+    },
+    "cost": {
+      "const": 1
+    },
+    "library": {
+      "const": "arl.lib/1"
+    },
+    "style": {
+      "enum": [
+        "snake_case",
+        "lower_camel_case"
+      ]
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^([a-z][a-zA-Z0-9_]{0,47}\\.[a-z][a-zA-Z0-9_]{0,47})$"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]{0,19})$"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "work": {
+          "type": "string",
+          "pattern": "^([1-9][0-9]{0,19})$"
+        },
+        "memory": {
+          "type": "string",
+          "pattern": "^([1-9][0-9]{0,19})$"
+        },
+        "wall_ms": {
+          "type": "string",
+          "pattern": "^([1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "work",
+        "memory",
+        "wall_ms"
+      ],
+      "additionalProperties": false
+    },
+    "database": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^([1-9][0-9]{0,19})$"
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^(sha256:[0-9a-f]{64})$"
+            }
+          },
+          "required": [
+            "version",
+            "digest"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "adapter": {
+      "type": "string",
+      "pattern": "^([1-9][0-9]{0,19})$"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47}\\.[a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]{0,19})$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^(sha256:[0-9a-f]{64})$"
+          },
+          "style": {
+            "enum": [
+              "snake_case",
+              "lower_camel_case"
+            ]
+          },
+          "imports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^([a-z][a-zA-Z0-9_]{0,47}\\.[a-z][a-zA-Z0-9_]{0,47})$"
+                },
+                "alias": {
+                  "type": "string",
+                  "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+                }
+              },
+              "required": [
+                "path",
+                "alias"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 68
+          }
+        },
+        "required": [
+          "path",
+          "version",
+          "digest",
+          "style",
+          "imports"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "lib_digest": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([a-z][a-z0-9_]{0,47}(\\.[a-z][a-z0-9_]{0,47}){0,3})$"
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "^([a-z][a-z0-9_]{0,47}(\\.[a-z][a-z0-9_]{0,47}){0,3})$"
+          },
+          "max_age_ms": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          },
+          "cap": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8192
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "type",
+          "sources",
+          "scope",
+          "max_age_ms",
+          "cap"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "schema",
+    "language",
+    "semantics",
+    "isa",
+    "cost",
+    "library",
+    "style",
+    "entry",
+    "rules",
+    "budget",
+    "database",
+    "adapter",
+    "modules",
+    "lib_digest",
+    "fields"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "B5-exact",
+    "work": "57",
+    "memory": "7511",
+    "expect": {
+      "code": null,
+      "spent": "57",
+      "allocated": "7511",
+      "rule_count": 1,
+      "overall": "normal"
+    }
+  },
+  {
+    "id": "B5-before",
+    "work": "44",
+    "memory": "7271",
+    "expect": {
+      "code": "I_WORK",
+      "spent": "0",
+      "allocated": "0",
+      "rule_count": 0,
+      "overall": "unknown"
+    }
+  },
+  {
+    "id": "B5-mem0",
+    "work": "57",
+    "memory": "7270",
+    "expect": {
+      "code": "I_MEMORY",
+      "spent": "0",
+      "allocated": "0",
+      "rule_count": 0,
+      "overall": "unknown"
+    }
+  },
+  {
+    "id": "B5-entry",
+    "work": "57",
+    "memory": "7510",
+    "expect": {
+      "code": "I_MEMORY",
+      "spent": "48",
+      "allocated": "7431",
+      "rule_count": 1,
+      "overall": "unknown"
+    }
+  },
+  {
+    "id": "B5-read",
+    "work": "51",
+    "memory": "7511",
+    "expect": {
+      "code": "I_WORK",
+      "spent": "50",
+      "allocated": "7511",
+      "rule_count": 1,
+      "overall": "unknown"
+    }
+  },
+  {
+    "id": "B5-return",
+    "work": "52",
+    "memory": "7511",
+    "expect": {
+      "code": "I_WORK",
+      "spent": "52",
+      "allocated": "7511",
+      "rule_count": 1,
+      "overall": "unknown"
+    }
+  },
+  {
+    "id": "B5-merge",
+    "work": "54",
+    "memory": "7511",
+    "expect": {
+      "code": "I_WORK",
+      "spent": "53",
+      "allocated": "7511",
+      "rule_count": 1,
+      "overall": "unknown"
+    }
+  },
+  {
+    "id": "B5-finish",
+    "work": "56",
+    "memory": "7511",
+    "expect": {
+      "code": "I_WORK",
+      "spent": "55",
+      "allocated": "7511",
+      "rule_count": 1,
+      "overall": "unknown"
+    }
+  },
+  {
+    "id": "B5-both",
+    "work": "44",
+    "memory": "7270",
+    "expect": {
+      "code": "I_WORK",
+      "spent": "0",
+      "allocated": "0",
+      "rule_count": 0,
+      "overall": "unknown"
+    }
+  }
+]

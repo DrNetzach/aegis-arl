@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARL 0.6-r2 snapshot",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "arl.snapshot/2"
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64})$"
+    },
+    "start_ms": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "end_ms": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "as_of_ms": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^(E[0-9]{4})$"
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^([a-z][a-zA-Z0-9_]{0,47})$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^([a-z][a-z0-9_]{0,47}(\\.[a-z][a-z0-9_]{0,47}){0,3})$"
+          },
+          "observed_at_ms": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          },
+          "state": {
+            "enum": [
+              "observed",
+              "unknown",
+              "unsupported",
+              "not_configured",
+              "stale",
+              "conflict",
+              "partial"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": [
+                      "boolean",
+                      "string"
+                    ],
+                    "maxLength": 16384
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": [
+                            "boolean",
+                            "string"
+                          ],
+                          "maxLength": 16384
+                        },
+                        {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "items": {
+                            "type": [
+                              "boolean",
+                              "string"
+                            ],
+                            "maxLength": 16384
+                          }
+                        }
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 4096
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ref",
+          "key",
+          "source",
+          "observed_at_ms",
+          "state",
+          "value",
+          "seen",
+          "total"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "state": {
+              "const": "observed"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "maxLength": 16384
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "maxLength": 16384
+                      },
+                      {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": [
+                            "boolean",
+                            "string"
+                          ],
+                          "maxLength": 16384
+                        }
+                      }
+                    ]
+                  },
+                  "minItems": 0,
+                  "maxItems": 4096
+                }
+              ]
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4096
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "value": {
+              "const": null
+            }
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 4096
+    }
+  },
+  "required": [
+    "schema",
+    "project",
+    "start_ms",
+    "end_ms",
+    "as_of_ms",
+    "rows"
+  ],
+  "additionalProperties": false
+}

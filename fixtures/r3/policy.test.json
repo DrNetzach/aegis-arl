@@ -1,0 +1,1 @@
+{"decision_ms":"1010","grants":[["env.read","flag","bool","fixture.alpha","fixture.check","1"]],"limits":{"memory":"1048576","wall_ms":"30000","work":"1000000"},"mode":"test"}
