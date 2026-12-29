@@ -19,6 +19,16 @@ rule check {
 
 This is the included, synthetic Boolean fixture. `normal` means that the authorized inputs satisfy this particular rule. `abnormal` is a reason to review, not evidence of misconduct. `unknown` means that a sufficient conclusion cannot be reached.
 
+## Where should I start?
+
+- **Learn the basics.** Extract the [bilingual study pack](https://github.com/DrNetzach/aegis-arl/releases/download/tools-v0.2.0-preview/ARL-Tools-0.2.0-Preview-Beginner-Study-Pack.zip) and follow the English guide. Open the HTML file in `editor/` and load a file from `examples/`. The examples show expected results without running any code.
+- **Write offline.** Open [Editor Lab](https://github.com/DrNetzach/aegis-arl/releases/download/tools-v0.2.0-preview/ARL-Editor-Lab-tools-v0.2.0-preview.html) in a browser and export your draft as an `.arl` file. For VS Code, install the [syntax extension](https://github.com/DrNetzach/aegis-arl/releases/download/syntax-v0.1.0-preview/arl-syntax-0.1.0.vsix). These tools work without Python and provide editing support only.
+- **Run a rule.** Get Studio IDE for [Windows x64](https://github.com/DrNetzach/aegis-arl/releases/download/studio-ide-v0.1.0-preview.2/ARL-Studio-IDE-0.1.0-preview.2-Windows-x64.zip) or [Linux x64](https://github.com/DrNetzach/aegis-arl/releases/download/studio-ide-v0.1.0-preview.2/ARL-Studio-IDE-0.1.0-preview.2-Linux-x64.zip). Install CPython 3.12 x64 with venv and ensurepip, then extract the entire ZIP. On Windows, choose a short writable path such as `C:\ARL`. The full path to the IDE’s inner `kit` directory must be at most 100 characters. Double-click `Learn.cmd`. On Linux, run `sh Learn.sh`. The five lessons are in Chinese. Try lesson 1. In lesson 2, change the retry count from 2 to 5 and run the rule again. Five exceeds the limit of three and triggers a review. Save your project before exiting.
+- **Use the terminal.** Download [ARL CLI 0.1.0-preview.2](https://github.com/DrNetzach/aegis-arl/releases/tag/cli-v0.1.0-preview.2) ([Windows x64](https://github.com/DrNetzach/aegis-arl/releases/download/cli-v0.1.0-preview.2/ARL-CLI-0.1.0-preview.2-Windows-x64.zip) / [Linux x64](https://github.com/DrNetzach/aegis-arl/releases/download/cli-v0.1.0-preview.2/ARL-CLI-0.1.0-preview.2-Linux-x64.zip)). Follow the [CLI quickstart](docs/ECOSYSTEM.md#cli-start) for offline installation and run `arl learn`. The CLI is versioned separately and uses the frozen ARL 0.6 engine.
+- **Compile, verify or integrate.** Download the [0.6 language preview](https://github.com/DrNetzach/aegis-arl/releases/download/v0.6.0-preview/ARL-0.6-Developer-Preview-74622a7f-MITNC-1.1.zip) and run the bundled example using the [English quickstart](https://github.com/DrNetzach/aegis-arl/blob/v0.6.0-preview/docs/QUICKSTART.en.md).
+
+Tools have their own version numbers. See [platform requirements, Studio and compatibility](docs/ECOSYSTEM.md).
+
 ## Design goals
 
 - **Separate rules from collection.** Declared fields, sources, value types, age and policy grants define what the rule may consume. The language does not inspect systems, games or networks itself.

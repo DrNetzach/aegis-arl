@@ -19,6 +19,16 @@ rule check {
 
 > 上例为随包冻结的合成布尔字段，不对应真实设备、人员或游戏。normal 仅说明该规则的已授权输入满足条件；abnormal 是复查提示，不是作弊证据；unknown 表示不能得出充分判断。
 
+## 从哪里开始？
+
+- **第一次学。** 下载[双语学习包](https://github.com/DrNetzach/aegis-arl/releases/download/tools-v0.2.0-preview/ARL-Tools-0.2.0-Preview-Beginner-Study-Pack.zip)，解压后读入门指南。打开 `editor/` 里的 HTML，再从 `examples/` 选一个例子。指南里的结果是手算示意。
+- **离线写规则。** 用浏览器打开[单文件编辑器](https://github.com/DrNetzach/aegis-arl/releases/download/tools-v0.2.0-preview/ARL-Editor-Lab-tools-v0.2.0-preview.html)，写好后导出 `.arl`。用 VS Code 可装[语法扩展](https://github.com/DrNetzach/aegis-arl/releases/download/syntax-v0.1.0-preview/arl-syntax-0.1.0.vsix)。这两种写法都不用 Python，也都不运行规则。
+- **想看到运行结果。** 下载 Studio IDE（[Windows x64](https://github.com/DrNetzach/aegis-arl/releases/download/studio-ide-v0.1.0-preview.2/ARL-Studio-IDE-0.1.0-preview.2-Windows-x64.zip) / [Linux x64](https://github.com/DrNetzach/aegis-arl/releases/download/studio-ide-v0.1.0-preview.2/ARL-Studio-IDE-0.1.0-preview.2-Linux-x64.zip)）。先装 CPython 3.12 x64（含 venv、ensurepip），完整解压到可写的新目录。Windows 请选短路径，例如 `C:\ARL`，确保 IDE 内层 `kit` 目录的完整路径不超过 100 个字符。双击 `Learn.cmd`，Linux 运行 `sh Learn.sh`。第一课点「运行」。第二课把重试次数从 2 改成 5 再运行，超过 3 次就会提示复查。退出前另存项目。
+- **在终端里使用。** 下载 [ARL CLI 0.1.0-preview.2](https://github.com/DrNetzach/aegis-arl/releases/tag/cli-v0.1.0-preview.2)（[Windows x64](https://github.com/DrNetzach/aegis-arl/releases/download/cli-v0.1.0-preview.2/ARL-CLI-0.1.0-preview.2-Windows-x64.zip) / [Linux x64](https://github.com/DrNetzach/aegis-arl/releases/download/cli-v0.1.0-preview.2/ARL-CLI-0.1.0-preview.2-Linux-x64.zip)），按[命令行入门](docs/ECOSYSTEM.md#cli-start)完成本地离线安装后运行 `arl learn`。CLI 有独立版本号，使用冻结的 ARL 0.6 引擎。
+- **编译、验证或集成。** 下载[语言核心 0.6 开发者预览](https://github.com/DrNetzach/aegis-arl/releases/download/v0.6.0-preview/ARL-0.6-Developer-Preview-74622a7f-MITNC-1.1.zip)，按[快速开始](https://github.com/DrNetzach/aegis-arl/blob/v0.6.0-preview/docs/QUICKSTART.md)运行随包示例。
+
+工具单独编号。查看[平台要求、工作台与版本兼容性](docs/ECOSYSTEM.md)。
+
 ## 为什么设计 ARL？
 
 - **规则和采集分离**：通过声明式字段、来源、类型、有效时间和授权策略界定输入；规则本身不读系统、游戏或网络。
