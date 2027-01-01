@@ -1,5 +1,8 @@
 # ARL
 
+> **研究预览分支（2027-01-02）：** 本分支新增显式 Linux G2 预准备实验；下方既有文档中的旧版测量与验收记录不自动继承。当前构建的实际验收和限制见 [实验说明](docs/PREPARED-RESEARCH.md) 与 [验证汇总](docs/PREPARED-VALIDATION.json)。
+
+
 **可审计、确定性的离线规则语言。**  
 [English](README.en.md) · [快速开始](docs/QUICKSTART.md) · [语言入门](docs/LANGUAGE.md) · [实测性能](docs/PERFORMANCE.md)
 
@@ -107,3 +110,7 @@ python -B -m arl6.g2 run --artifact ../arl-demo.arlb --snapshot fixtures/r3/snap
 ARL 能够从一个突发奇想走到今天，离不开你们的帮助。
 
 非常感谢。
+
+## 2027-01-02：预准备运行研究分支
+
+本分支是 **可信 Linux G2 显式实验**，不改变默认运行方式。重复任务可提前验证静态工件；每次动态安全检查保留。普通 Linux 和 Windows 实验室门禁以及跨平台 11,232 项一致性已通过；不宣称 Windows 加速或生产签发。详见 [实验说明与局限](docs/PREPARED-RESEARCH.md) 和 [验证汇总](docs/PREPARED-VALIDATION.json)。

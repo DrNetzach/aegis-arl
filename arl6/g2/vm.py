@@ -484,7 +484,9 @@ def claim_report(bound,outcome,*,commit=None):
     return thaw(r.projection),r.commit
 
 
-def run_managed(bound,*,host_check=None,clock=time.monotonic_ns,on_deadline=None):
+_DEFAULT_CLOCK=time.monotonic_ns
+
+def run_managed(bound,*,host_check=None,clock=_DEFAULT_CLOCK,on_deadline=None):
     """Execute once and return a registered immutable result plus its guard.
 
     The trusted controller may receive the actual project deadline as soon
@@ -492,6 +494,8 @@ def run_managed(bound,*,host_check=None,clock=time.monotonic_ns,on_deadline=None
     callback. A raw projection or arbitrary checkpoint cannot replace the
     registered result in the G2-25 report controller.
     """
+    if host._frame_has_callback(bound,host_check is not None or on_deadline is not None or clock is not _DEFAULT_CLOCK):
+        _report_denied()
     inp=host.claim(bound)
     meter=Meter(inp.project["budget"],inp.limits,host_check=host_check,clock=clock)
     projection=_freeze(_Machine(inp,meter,on_deadline).evaluate())
@@ -503,7 +507,7 @@ def run_managed(bound,*,host_check=None,clock=time.monotonic_ns,on_deadline=None
     return outcome,guard
 
 
-def run(bound,*,host_check=None,clock=time.monotonic_ns,on_deadline=None):
+def run(bound,*,host_check=None,clock=_DEFAULT_CLOCK,on_deadline=None):
     """Claim the G2-22 context once; return exact runtime result projection.
 
     Verification & authorization failures propagate to the report controller.

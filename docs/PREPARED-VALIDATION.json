@@ -1,0 +1,175 @@
+{
+  "schema": "arl.prepared.research.aggregate/1",
+  "scope": "Explicit trusted Linux G2 research; ordinary Linux and Windows lab only",
+  "build": "sha256:eb7c2dc0491de1d053467e43132aed941f7394efb68bf2f19472819f1075f768",
+  "validation_date": "2027-01-02",
+  "formal_release": false,
+  "production_approved": false,
+  "ordinary_linux": {
+    "receipt_sha256": "sha256:052f0d625058bae6c809cbfc597d3e66b570da1d6ef1aec2811414a766c6e78c",
+    "g1_unit": {
+      "required": 101,
+      "run": 101,
+      "passed": 101,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0
+    },
+    "g2_unit": {
+      "required": 114,
+      "run": 114,
+      "passed": 114,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0
+    },
+    "g3_unit": {
+      "required": 59,
+      "run": 59,
+      "passed": 59,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0
+    },
+    "g2_fixed": {
+      "passed": 432,
+      "failed": 0
+    },
+    "g1_historical_not_run": [
+      "test_compat.LegacyContract.test_c4_44_historical_negative_diagnostics",
+      "test_compat.LegacyContract.test_c4_game_rendergrid_exact_reference_wire",
+      "test_compat.LegacyContract.test_c7_scope_unlisted_frame_blocked_before_execute",
+      "test_compat.LegacyContract.test_environment_and_mode_isolation",
+      "test_compat.LegacyContract.test_independent_old_frame_ast_ids",
+      "test_compat.LegacyContract.test_old_validation_includes_unrelated_rows",
+      "test_compat.LegacyContract.test_review_oracle_additions_and_archived_digests",
+      "test_compat.NewProjection.test_all_five_actual_r3_against_both_old_backends",
+      "test_compat_stream.BoundedStream.test_semantic_error_is_recoverable_but_bad_header_ends_stream"
+    ],
+    "g2_platform_not_run": [],
+    "g3_platform_not_run": [
+      "test_g3_windows_supervisor.WindowsNative.test_active_process_limit_prevents_tiny_child_task",
+      "test_g3_windows_supervisor.WindowsNative.test_failed_assignment_never_releases_gate",
+      "test_g3_windows_supervisor.WindowsNative.test_native_commit_limit_denies_without_touching_large_pages",
+      "test_g3_windows_supervisor.WindowsNative.test_real_job_caps_and_two_distinct_native_metrics",
+      "test_g3_windows_supervisor.WindowsNative.test_real_kill_on_last_job_handle_close",
+      "test_g3_windows_supervisor.WindowsNative.test_slow_first_and_final_fsync_and_late_link_under_job",
+      "test_g3_windows_supervisor.WindowsNative.test_wall_cancel_steps_output_and_recovery",
+      "test_g3_windows_supervisor.WindowsNative.test_windows_publication_real_cli_and_actual_metrics"
+    ],
+    "g3_peer_not_run": [],
+    "g3_supervised_blocked": [],
+    "deferred_contracts": {
+      "P1-missing": "passed",
+      "P1-wrong": "passed",
+      "P4-down": "passed",
+      "P4-expired": "passed"
+    },
+    "mutation_probe_count": 9
+  },
+  "ordinary_windows": {
+    "receipt_sha256": "sha256:cabf122e49abdc51e112239444280b8f3ce1fd35732373085dc887eb5002215d",
+    "g1_unit": {
+      "required": 101,
+      "run": 101,
+      "passed": 101,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0
+    },
+    "g2_unit": {
+      "required": 107,
+      "run": 107,
+      "passed": 107,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0
+    },
+    "g3_unit": {
+      "required": 63,
+      "run": 63,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0
+    },
+    "g2_fixed": {
+      "passed": 432,
+      "failed": 0
+    },
+    "g1_historical_not_run": [
+      "test_compat.LegacyContract.test_c4_44_historical_negative_diagnostics",
+      "test_compat.LegacyContract.test_c4_game_rendergrid_exact_reference_wire",
+      "test_compat.LegacyContract.test_c7_scope_unlisted_frame_blocked_before_execute",
+      "test_compat.LegacyContract.test_environment_and_mode_isolation",
+      "test_compat.LegacyContract.test_independent_old_frame_ast_ids",
+      "test_compat.LegacyContract.test_old_validation_includes_unrelated_rows",
+      "test_compat.LegacyContract.test_review_oracle_additions_and_archived_digests",
+      "test_compat.NewProjection.test_all_five_actual_r3_against_both_old_backends",
+      "test_compat_stream.BoundedStream.test_semantic_error_is_recoverable_but_bad_header_ends_stream"
+    ],
+    "g2_platform_not_run": [
+      "test_g2_publication.PublishFailures.test_actual_final_report_bytes_validated_after_physical_rewrite",
+      "test_g2_publication.PublishFailures.test_cancel_after_stage_before_link",
+      "test_g2_publication.PublishFailures.test_explicit_parent_slow_fsync_interrupt",
+      "test_g2_publication.PublishFailures.test_final_second_fsync_still_under_same_deadline",
+      "test_g2_publication.PublishFailures.test_late_atomic_link_is_in_doubt_never_deleted",
+      "test_g2_publication.PublishFailures.test_output_upper_limit_existing_target_and_normal_receipt",
+      "test_g2_publication.PublishFailures.test_real_original_audit_fsync_slow_no_success"
+    ],
+    "g3_platform_not_run": [
+      "test_g3_benchmark.MatrixControls.test_failure_receipts_not_counted_as_completed_throughput",
+      "test_g3_benchmark.MatrixControls.test_measured_failure_has_only_visited_stages",
+      "test_g3_benchmark.MatrixControls.test_measured_valid_and_freeze_identity"
+    ],
+    "g3_peer_not_run": [
+      "test_g3_crypto.CryptoIndependent.test_independent_native_oqs_all_contexts"
+    ],
+    "g3_supervised_blocked": [],
+    "deferred_contracts": {
+      "P1-missing": "passed",
+      "P1-wrong": "passed",
+      "P4-down": "passed",
+      "P4-expired": "passed"
+    },
+    "mutation_probe_count": 9
+  },
+  "t2": {
+    "bundle_sha256": "sha256:a6467181083735c2b9476bd813456cf589e4daab14466ff835fe61a8969445de",
+    "compare_receipt_sha256": "sha256:c0d19410f272282ed19b5861245c449c99435db2ab634c524884102d0d3790b2",
+    "actual_runs": 24,
+    "linux_runs": 12,
+    "windows_runs": 12,
+    "cases_per_run": 468,
+    "passed_case_observations": 11232,
+    "differences": 0,
+    "blocked": 0,
+    "scopes": [
+      "UTC",
+      "Asia/Shanghai",
+      "en",
+      "zh"
+    ],
+    "subject": "ordinary signed public laboratory vectors, not G3 prepared"
+  },
+  "independent_prepared": {
+    "raw_prepared_cases": 285,
+    "static_reject_cases": 3,
+    "safety_checks": 44,
+    "actual_source_drift_rejects": 45,
+    "claim": "actual fixed experimental G2 path only; not arbitrary compromised process"
+  },
+  "performance": {
+    "timed_calls": 2628,
+    "semantic_differences": 0,
+    "comparison_scope": "fixed synthetic workload, non-equivalent complete safety work; no general language ranking"
+  },
+  "not_claimed": [
+    "production signing",
+    "formal stability",
+    "accelerated Windows/ARM",
+    "G3 prepared semantics",
+    "general platform or speed guarantees",
+    "arbitrary in-process malicious code isolation"
+  ]
+}

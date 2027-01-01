@@ -429,15 +429,34 @@ def validate_snapshot(project, snapshot):
     not a rejected snapshot: caller emits snapshot/I_PARTIAL retaining evidence.
     """
     p="snapshot"; schema=lambda q:_fail("N_SCHEMA","snapshot",q)
-    fail_time=lambda q:_fail("N_TIME","snapshot",q)
-    fail_order=lambda q:_fail("N_ORDER","snapshot",q)
-    fail_val=lambda q:_fail("N_VALUE","snapshot",q)
     if type(snapshot) is bytes: snapshot=load_json(snapshot,limit=8*MIB)
     elif type(snapshot) is not dict or not _pure_object(snapshot): schema(p)
     try:
         raw=canonical(snapshot,limit=8*MIB)
         snap=load_json(raw)
     except (ValueError,TypeError,UnicodeError,RecursionError): schema(p)
+    return _snapshot_projection(project,snap,raw)
+
+
+def _snapshot_bytes_once(project,raw):
+    """Private byte-only trial path. Full M1 is the original load_json.
+
+    M1 accepts only exact immutable bytes and proves byte-for-byte equality
+    with its canonical encoding. Its newly constructed native JSON tree is
+    not exposed to any caller. Re-parsing those identical bytes only creates
+    another equivalent tree. All original M4 checks follow unchanged.
+    """
+    if type(raw) is not bytes or _wg.active():
+        return validate_snapshot(project,raw)
+    snap=load_json(raw,limit=8*MIB)
+    return _snapshot_projection(project,snap,raw)
+
+
+def _snapshot_projection(project,snap,raw):
+    p="snapshot"; schema=lambda q:_fail("N_SCHEMA","snapshot",q)
+    fail_time=lambda q:_fail("N_TIME","snapshot",q)
+    fail_order=lambda q:_fail("N_ORDER","snapshot",q)
+    fail_val=lambda q:_fail("N_VALUE","snapshot",q)
     _obj(snap,("schema","project","start_ms","end_ms","as_of_ms","rows"),p,schema)
     if snap["schema"]!=SNAPSHOT: schema(p+"/schema")
     _str(snap["project"],HASH_RE,p+"/project",schema)

@@ -36,8 +36,8 @@ def schema_validator(kind):
     return Draft202012Validator(schema)
 
 
-def native(obj, kind, limit=MAX_REPORT):
-    """Canonical protocol bytes or direct JSON object; no loose JSON numeric equality."""
+def _native_data(obj, kind, limit=MAX_REPORT):
+    """Original M1 normalization and public error classification."""
     try:
         if type(obj) is bytes:
             obj=data.load_json(obj,limit=limit,code="E_INTERNAL",phase="report",path="report")
@@ -48,6 +48,12 @@ def native(obj, kind, limit=MAX_REPORT):
     except (ArlError,ValueError,TypeError,RecursionError,UnicodeError) as ex:
         if isinstance(ex,ReportRejected): raise
         raise ReportRejected("protocol bytes") from None
+    return obj
+
+
+def native(obj, kind, limit=MAX_REPORT):
+    """Public canonical protocol validation always uses the Python schema."""
+    obj=_native_data(obj,kind,limit)
     if not schema_validator(kind).is_valid(obj):
         # Never expose values or raw schema exceptions in a report diagnostic.
         raise ReportRejected(kind+" schema")
@@ -237,7 +243,11 @@ def _evidence_reasons(rows, asof, field):
 
 
 def validate_report(raw, *, verified=None, bound=None):
-    r=native(raw,"report")
+    return _validate_fields(native(raw,"report"),verified=verified,bound=bound)
+
+
+def _validate_fields(r, *, verified=None, bound=None):
+    # All original cross-field and same-round checks are shared unchanged.
     _require(r["mode"]=="test" and r["trust"]=={"epoch":None,"updated_ms":None,"digest":None,"current":"test"},
              "test trust only")
     _require(r["backend"] in ("none","vm","reference"),"unsupported backend")
@@ -377,7 +387,7 @@ def validate_report(raw, *, verified=None, bound=None):
 def _backend_version():
     # Identify the exact implementation bytes, not the fixture oracle or host machine.
     root=Path(__file__).resolve().parent
-    names=("vm.py","library.py","host.py","meter.py","verifier.py","verify_stack.py","verify_tables.py","supervisor.py","report.py","replay.py")
+    names=("vm.py","library.py","host.py","meter.py","verifier.py","verify_stack.py","verify_tables.py","supervisor.py","report.py","replay.py","_experimental_accel.py")
     files={}
     for name in names:
         p=root/name
@@ -405,6 +415,22 @@ def failure(exc, *, limits=None, logical=None, wall_ms=None, peak_bytes=None, ba
     return validate_report(r)
 
 def build(bound, outcome, *, commit=None, commit_check=None, on_deadline=None):
+    return _build(bound,outcome,commit=commit,commit_check=commit_check,on_deadline=on_deadline)
+
+
+def _validate_owned(r, *, owner, trial, bound=None):
+    # Only the private byte trial calls this with a same-round bound and
+    # locally built report. Public native()/validate_report() never dispatch.
+    if trial is None or type(r) is not dict or r.get("identity") is None:
+        return validate_report(r,bound=bound)
+    from ._experimental_accel import _owned_schema
+    r=_native_data(r,"report")
+    if not _owned_schema(trial,r,owner):
+        raise ReportRejected("report schema")
+    return _validate_fields(r,bound=bound)
+
+
+def _build(bound, outcome, *, commit=None, commit_check=None, on_deadline=None, trial=None):
     """Consume a genuine same-round result exactly once; never assemble a
     report from a caller-supplied mutable projection.
 
@@ -412,7 +438,14 @@ def build(bound, outcome, *, commit=None, commit_check=None, on_deadline=None):
     registered, one-shot finalizer. In-process seals prevent API composition
     mistakes; they do not claim to sandbox arbitrary malicious Python.
     """
-    from . import vm
+    from . import vm,host
+    # Reject capability composition with callbacks before claiming a real
+    # frame-bound outcome or invoking any callback; public ordinary bounds
+    # retain their reviewed callback path and complete canonical checks.
+    if host._frame_has_callback(bound,commit_check is not None or on_deadline is not None):
+        return failure(ArlError("P_DENIED","report","report"),backend="none")
+    if commit_check is not None or on_deadline is not None:
+        trial=None
     try:
         out,finish=vm.claim_report(bound,outcome,commit=commit)
     except ArlError as e:
@@ -435,7 +468,7 @@ def build(bound, outcome, *, commit=None, commit_check=None, on_deadline=None):
             return failure(ArlError("I_OUTPUT","report","report"),backend="vm",limits=resources.get("limits"),
                            logical=(resources.get("work"),resources.get("memory")),
                            wall_ms=resources.get("wall_ms"),peak_bytes=resources.get("peak_bytes"))
-        validate_report(r,bound=bound)
+        _validate_owned(r,owner=bound,trial=trial,bound=bound)
         if commit_check is not None:
             try:failcode=commit_check()
             except Exception:failcode="I_HOST"
@@ -447,7 +480,7 @@ def build(bound, outcome, *, commit=None, commit_check=None, on_deadline=None):
         final=data.thaw(final)
         _require(all(equal(final[k],resources[k]) for k in ("limits","work","memory")),"finalizer accounting mismatch")
         r["resources"]=final
-        return validate_report(r,bound=bound if r["identity"] is not None else None)
+        return _validate_owned(r,owner=bound,trial=trial,bound=bound if r["identity"] is not None else None)
     except ArlError as err:
         known=out["resources"]
         return failure(err,limits=known.get("limits"),logical=(known.get("work"),known.get("memory")),backend="vm")
@@ -461,6 +494,16 @@ def bytes_report(report):
 
 def report_id(raw):
     r=validate_report(raw);return data.digest(raw if type(raw) is bytes else bytes_report(r))
+
+def _trial_bound_bytes(bound,trial):
+    """Internal byte-only route; no caller callbacks, no externally owned tree."""
+    from . import vm
+    outcome,finish=vm.run_managed(bound)
+    r=_build(bound,outcome,commit=finish,trial=trial)
+    # Original bytes_report performs one further detached validation and the
+    # ordinary canonical encoder. Retain both at this explicitly owned point.
+    return data.canonical(_validate_owned(r,owner=bound,trial=trial),limit=MAX_REPORT)
+
 
 def run_bound(bound, *, host_check=None, on_deadline=None):
     from . import vm

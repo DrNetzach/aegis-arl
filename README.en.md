@@ -1,5 +1,8 @@
 # ARL — Aegis Rule Language
 
+> **Research preview branch (2027-01-02):** Explicit Linux G2 prepared experiment. Historical measurements and receipts below are not inherited by this build. See [research scope](docs/PREPARED-RESEARCH.md) and [validation aggregate](docs/PREPARED-VALIDATION.json) for the current build.
+
+
 **A deterministic, auditable language for offline rule evaluation.**  
 [简体中文](README.md) · [Quickstart](docs/QUICKSTART.en.md) · [Language tour](docs/LANGUAGE.md) · [Measurements](docs/PERFORMANCE.md)
 
@@ -104,3 +107,7 @@ Thank you to the friend who provided technical support for this project, to my p
 ARL couldn't have grown from a sudden idea into what it is today without your help.
 
 Thank you so much.
+
+## 2027-01-02: Prepared execution research branch
+
+Explicit trusted Linux G2 experiment only. Ordinary Linux and Windows laboratory conformance and 11,232 cross-platform observations passed; no Windows acceleration or production signing is claimed. See [details, reproducer and limitations](docs/PREPARED-RESEARCH.md) and [aggregate validation](docs/PREPARED-VALIDATION.json).

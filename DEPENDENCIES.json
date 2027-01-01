@@ -3,7 +3,8 @@
   "excludedFromSources": [
     "Python runtime",
     "G3 optional native or Java experimental dependencies",
-    "V0.5 historical Rust backend"
+    "V0.5 historical Rust backend",
+    "optional prepared research jsonschema_rs wheel and native shared object"
   ],
   "linuxABI": "rpds cp312-cp312-manylinux_2_17_x86_64, ELF requires GLIBC symbols <=2.14 and libc/libpthread/libgcc_s/loader; same target ABI indicated by wheel; actual target container import/loader verification still required.",
   "lockedDistributions": [
@@ -103,5 +104,13 @@
   "python": "CPython 3.12",
   "scope": "G1/G2 ordinary offline synthetic workflows. Python distributions are not bundled in this source ZIP.",
   "sourceBundleSHA256": "b0a01904b549ae09839fe7f18ff65349d21fdfdeb3941459cc8f1902d1c8f61e",
-  "windowsOfflineBundle": "not included"
+  "windowsOfflineBundle": "not included",
+  "optionalPreparedResearch": {
+    "distribution": "jsonschema_rs",
+    "version": "0.68.0",
+    "license": "MIT (external distribution; preserve upstream and transitive notices)",
+    "wheel": "jsonschema_rs-0.68.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "f8a6707c2496dbfdd15c0f05d22997e65bf9d31f282a699a4e652788fadf0925",
+    "scope": "explicit trusted Linux x86_64 CPython3.12 G2 experiment; not installed or bundled; no Windows or ARM acceleration"
+  }
 }

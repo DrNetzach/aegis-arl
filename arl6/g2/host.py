@@ -9,9 +9,10 @@ hostile Python code importing internals or mutating the process.
 """
 from dataclasses import dataclass
 from threading import Lock
+from types import MappingProxyType
 from weakref import WeakKeyDictionary
 
-from .. import data
+from .. import data, frontend_guard
 from ..errors import ArlError
 from .library import decode_value,known,unknown
 
@@ -54,6 +55,52 @@ def _registered(reg,obj,parts,*,consume=False,allow_consumed=False):
             _deny()
         if consume: reg[obj]=(rec[0],True)
 
+def _deep_frozen_json(x,depth=0):
+    """Exact immutable JSON projection only, not an arbitrary Mapping hook.
+
+    Caller is the private bytes/M1/M4 path whose _freeze makes fresh mapping
+    backing dicts and tuples; the original native tree has no external alias.
+    The shape check is defense in depth, not authentication of arbitrary
+    MappingProxy objects from an untrusted Python caller.
+    """
+    typ=type(x)
+    if x is None or typ in (str,bool,int):return True
+    if depth>=32:return False
+    if typ is MappingProxyType:
+        return all(type(k) is str and _deep_frozen_json(v,depth+1) for k,v in x.items())
+    if typ is tuple:
+        return all(_deep_frozen_json(v,depth+1) for v in x)
+    return False
+
+
+def _snapshot_frame(projection,raw):
+    # Independently confirm the exact frozen tree really serializes to the
+    # original M1-validated immutable bytes before it is registered.
+    root=projection["snapshot"]
+    if (type(raw) is not bytes or type(root) is not MappingProxyType or
+            not _deep_frozen_json(root) or data.canonical(root,limit=8*data.MIB)!=raw):
+        _mismatch()
+    # Tuple and all referenced roots/values are immutable private objects.
+    return (projection,root,raw,projection["snapshot_id"])
+
+
+def _snapshot_frame_digest(bound,projection,raw_digest):
+    frame=bound._snapshot_frame
+    if frame is None or frontend_guard.active():
+        # Guarded/public paths retain the original canonicalization, including
+        # its actual work checkpoints and error behavior.
+        return data.digest(data.canonical(projection["snapshot"]))
+    # _registered(_BOUNDS, ...) already confirmed frame identity and the
+    # exact projection/raw/bound ownership tuple on this very round. Never
+    # trust only a matching digest, a repeated request, or equal root content.
+    if (type(frame) is not tuple or len(frame)!=4 or
+            frame[0] is not projection or frame[1] is not projection["snapshot"] or
+            frame[2] is not bound._raw or type(frame[3]) is not str or
+            frame[3]!=projection["snapshot_id"] or frame[3]!=raw_digest):
+        _mismatch()
+    return raw_digest
+
+
 def _same_grants(v,a):
     pid=_native_identity(v)
     if (a["mode"]!="test" or a["project_id"]!=pid or
@@ -87,7 +134,23 @@ class _Session:
     def limits(self): return self._authorization["limits"]
 
     def bind_snapshot(self,raw):
+        return _Session._bind_snapshot(self,raw)
+
+    def _bind_snapshot_bytes_once(self,raw,*,permit=None):
+        # Only the explicit sealed byte trial can register a one-use permit.
+        # No private flag, unactivated call, callback or guard can issue frame.
+        from ._experimental_accel import CandidateUnavailable
+        if type(raw) is not bytes or frontend_guard.active() or permit is None:
+            raise CandidateUnavailable("snapshot trial permit unavailable")
+        return _Session._bind_snapshot(self,raw,permit=permit)
+
+    def _bind_snapshot(self,raw,*,permit=None):
         if type(self) is not _Session or self._seal is not _SEAL: _deny()
+        private_bytes=False
+        if permit is not None:
+            from ._experimental_accel import _claim_snapshot_permit
+            _claim_snapshot_permit(permit,self,raw)
+            private_bytes=True
         _registered(_SESSIONS,self,(self._verified,self._authorization),consume=True)
         pid=_same_grants(self._verified,self._authorization)
         if type(raw) in (_BoundContext,_RuntimeInputs) or (
@@ -98,7 +161,9 @@ class _Session:
             try: raw=data.canonical(raw,limit=8*data.MIB)
             except (ValueError,TypeError,UnicodeError,RecursionError): _snapshot_error()
         # Shared M4 structure/projection validator (not source value evaluator).
-        projection=data.validate_snapshot(self.project,raw)
+        projection=(data._snapshot_bytes_once(self.project,raw)
+                    if private_bytes and not frontend_guard.active()
+                    else data.validate_snapshot(self.project,raw))
         if (projection["project_id"]!=pid or projection["snapshot"]["project"]!=pid or
                 projection["snapshot_id"]!=data.digest(raw)):
             _mismatch()
@@ -117,8 +182,9 @@ class _Session:
                 misses.append(known("bool",f["reason"]=="missing")
                               if f["reason"] in ("known","missing") else unknown("bool"))
             values=tuple(prepared); missing_values=tuple(misses)
-        bound=_BoundContext(_SEAL,self,projection,raw,evidence,values,missing_values)
-        return _register(_BOUNDS,bound,(self,projection,raw,evidence,values,missing_values))
+        frame=_snapshot_frame(projection,raw) if private_bytes and not frontend_guard.active() else None
+        bound=_BoundContext(_SEAL,self,projection,raw,evidence,values,missing_values,frame)
+        return _register(_BOUNDS,bound,(self,projection,raw,evidence,values,missing_values,frame))
 
 def authorize(verified,policy):
     """Authorize a genuinely verified bytecode artifact; never inspect a snapshot."""
@@ -157,6 +223,7 @@ class _BoundContext:
     _evidence: tuple
     _values: tuple
     _missing_values: tuple
+    _snapshot_frame: object=None
 
     def __post_init__(self):
         if self._seal is not _SEAL: _deny()
@@ -226,7 +293,7 @@ class _RuntimeInputs:
     def _field(self,index):
         _registered(_RUNTIME,self,(self._bound,))
         b=self._bound
-        _registered(_BOUNDS,b,(b._session,b._projection,b._raw,b._evidence,b._values,b._missing_values),allow_consumed=True)
+        _registered(_BOUNDS,b,(b._session,b._projection,b._raw,b._evidence,b._values,b._missing_values,b._snapshot_frame),allow_consumed=True)
         _registered(_SESSIONS,b._session,(b._session._verified,b._session._authorization),allow_consumed=True)
         if self.partial: raise ArlError("I_PARTIAL","snapshot","snapshot")
         if type(index) is not int or not 0<=index<len(self.project["fields"]):
@@ -239,6 +306,14 @@ class _RuntimeInputs:
     def missing(self,index):
         return self._bound._missing_values[self._field(index)]
 
+def _frame_has_callback(bound,callback_present):
+    # An accelerated frame is issued only inside a no-callback byte trial.
+    # Reject explicit composition with callback-bearing VM/report entry points.
+    # Actual identity validation/consumption still occurs at claim boundaries.
+    return (callback_present and type(bound) is _BoundContext and
+            bound._snapshot_frame is not None)
+
+
 def assert_bound(bound):
     """Check the genuine fixed context without consuming its execution right.
 
@@ -247,20 +322,22 @@ def assert_bound(bound):
     """
     if type(bound) is not _BoundContext or bound._seal is not _SEAL: _deny()
     s=bound._session
-    _registered(_BOUNDS,bound,(s,bound._projection,bound._raw,bound._evidence,bound._values,bound._missing_values),allow_consumed=True)
+    _registered(_BOUNDS,bound,(s,bound._projection,bound._raw,bound._evidence,bound._values,bound._missing_values,bound._snapshot_frame),allow_consumed=True)
     _registered(_SESSIONS,s,(s._verified,s._authorization),allow_consumed=True)
     pid=_same_grants(s._verified,s._authorization)
     projection=bound._projection
-    if (projection["project_id"]!=pid or projection["snapshot"]["project"]!=pid or
-            projection["snapshot_id"]!=data.digest(bound._raw) or
-            projection["snapshot_id"]!=data.digest(data.canonical(projection["snapshot"]))):
+    if (projection["project_id"]!=pid or projection["snapshot"]["project"]!=pid):
+        _mismatch()
+    raw_digest=data.digest(bound._raw)
+    if (projection["snapshot_id"]!=raw_digest or
+            projection["snapshot_id"]!=_snapshot_frame_digest(bound,projection,raw_digest)):
         _mismatch()
 
 def claim(bound):
     """One-use public VM boundary; never accepts raw project or projection."""
     assert_bound(bound)
     s=bound._session
-    _registered(_BOUNDS,bound,(s,bound._projection,bound._raw,bound._evidence,bound._values,bound._missing_values),consume=True)
+    _registered(_BOUNDS,bound,(s,bound._projection,bound._raw,bound._evidence,bound._values,bound._missing_values,bound._snapshot_frame),consume=True)
     inputs=_RuntimeInputs(_SEAL,bound)
     return _register(_RUNTIME,inputs,(bound,))
 
